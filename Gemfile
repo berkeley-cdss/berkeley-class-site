@@ -27,7 +27,9 @@ end
 group :development, :test do
   gem 'axe-core-capybara'
   gem 'axe-core-rspec'
-  gem 'capybara'
+  # Pinned to master for the Chrome 158 reset! fix (teamcapybara/capybara#2868).
+  # Switch back to the released gem once a version after 3.40.0 ships.
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
   gem 'capybara-screenshot'
   gem 'rack'
   gem 'rackup'
