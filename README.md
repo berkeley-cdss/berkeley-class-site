@@ -5,6 +5,9 @@
 
 A template for UC Berkeley class websites (with a focus on EECS/CS/DS courses).
 
+## Contact
+Please [open an issue](https://github.com/berkeley-cdss/berkeley-class-site/issues) or join a [discussion](https://github.com/berkeley-cdss/berkeley-class-site/discussions) to let us know your thoughts! You may also email silascs AT berkeley DOT edu.
+
 ## Installation
 
 To get started on development, please setup your environment using one of two methods.
@@ -72,7 +75,7 @@ TODO: we should modify the devcontainer setup (eg devcontainer.json, post-create
 Rather than using Docker containers (and VSCode's devcontainer extension), instead we will install our project dependencies "locally".
 
 #### Install Ruby and Bundler
-**The berkeley-class-site template requires Ruby 3.3.9 or higher and bundler >= 2.6**
+**The berkeley-class-site template requires Ruby 4.0 and Bundler 4. Install the exact Ruby version listed in `.tool-versions`.**
 Install Ruby before continuing. You can check your Ruby version by running:
 
 ```bash
@@ -83,7 +86,7 @@ bundle --version
 Prerequisites:
 
 - You have everything that [Jekyll requires](https://jekyllrb.com/docs/installation/)
-- You have installed [Bundler](https://bundler.io/): Run `gem install jekyll bundler`
+You have [Bundler](https://bundler.io/) 4, which is included with Ruby 4.0. Check with `bundle --version`.
 
 1. [Fork](https://github.com/berkeley-eecs/berkeley-class-site/fork) the repository.
 2. Clone your fork (replace `YOUR_GITHUB_USERNAME` and `YOUR_REPO` accordingly).

@@ -20,8 +20,42 @@ div.highlighter-rouge div.highlight {
 // Override default JTD CSS for larger/more accessibile fonts.
 // (used in schedule)
 
-.main-content .syllabus-container table.spanned-table tbody tr td {
-    font-size: 16px !important; 
+.main-content .syllabus-container table.spanned-table tr {
+    th, td {
+        font-size: 16px !important;
+    }
+}
+
+.syllabus-container table.spanned-table {
+    th {
+        text-align: left;
+    }
+
+    // The column headers are only for screen readers. Their text is .sr-only, and
+    // this collapses the row. Don't use display: none, which would also hide the
+    // headers from screen readers.
+    thead th {
+        position: relative;
+        height: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    // The date is a row header, but should look like the other cells.
+    tbody th {
+        font-weight: inherit;
+    }
+
+    // Match the extra space the theme gives each td in the last row.
+    tbody tr:last-of-type th {
+        padding-bottom: $sp-3;
+    }
+
+    // The theme removes the left border of the first td in each row. Here that
+    // is the second column, so restore the line between it and the date.
+    tbody th + td {
+        border-left: $border $border-color;
+    }
 }
 
 .syllabus-container table {
@@ -37,6 +71,19 @@ p.note, blockquote.note {
 p.note::before {
   color: #7253ed;
   font-weight: bold;
+}
+
+// for narrow screens (12%), make date column more readable
+@media (max-width: 600px) {
+    .syllabus-container table.spanned-table tr > :nth-child(1) {
+        width: 25% !important;
+    }
+    .syllabus-container table.spanned-table tr > :nth-child(2) {
+        width: 50% !important;
+    }
+    .syllabus-container table.spanned-table tr > :nth-child(3) {
+        width: 25% !important;
+    }
 }
 
 .label {
@@ -170,5 +217,53 @@ body.archive-banner-visible {
   @include dark-mode-overrides;
 }
 
+// Toggle button for the left sidebar. Hidden on narrow screens, where
+// the theme's ☰ menu already handles the sidebar.
+.sidebar-toggle {
+  display: none;
+}
+
+@include mq(md) {
+  // Fixed so it stays put on scroll, like the sidebar. Sits in the top-right
+  // corner of the sidebar's title area; the sidebar is $nav-width-md wide here.
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 1;
+    top: calc((#{$header-height} - 2rem) / 2);
+    left: calc(#{$nav-width-md} - 2.5rem);
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+  }
+
+  // When collapsed: hide the sidebar, move the button to the top-left corner,
+  // and center the content while leaving room on the left for the button.
+  .sidebar-collapsed {
+    .side-bar {
+      display: none;
+    }
+
+    .side-bar + .main {
+      margin-left: Max(3.5rem, calc((100% - #{$content-width}) / 2));
+    }
+
+    .sidebar-toggle {
+      left: $sp-4;
+    }
+  }
+}
+
+@include mq(lg) {
+  // Same width formula the theme uses for the sidebar at this size.
+  .sidebar-toggle {
+    left: calc(Max(#{$nav-width}, calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})) - 2.5rem);
+  }
+}
+
 // Place all of your course-specific CSS here.
 @import './course_overrides';
+
+

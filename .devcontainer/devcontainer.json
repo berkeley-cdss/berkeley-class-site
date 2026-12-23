@@ -1,6 +1,6 @@
 {
   "name": "Jekyll",
-  "image": "mcr.microsoft.com/devcontainers/jekyll:2.2.1-3.3-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/ruby:4.1.7-4.0-bookworm",
 
   "features": {},
 
