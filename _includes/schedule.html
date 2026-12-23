@@ -86,12 +86,20 @@
   </h2>
   
   <table class="spanned-table" style="margin-bottom: 1.5rem; table-layout: fixed; width: 100%;">
+    {%- comment -%} Column headers are for screen readers only. custom.scss collapses this row. {%- endcomment -%}
+    <thead>
+      <tr>
+        <th scope="col" style="width:{{ site.data.syllabus.date_width }};"><span class="sr-only">{{ site.data.syllabus.date_header | default: 'Date' }}</span></th>
+        <th scope="col" style="width:{{ site.data.syllabus.col2_width }};"><span class="sr-only">{{ site.data.syllabus.col2_header | default: 'Topics and Assignments' }}</span></th>
+        <th scope="col" style="width:{{ site.data.syllabus.col3_width }};"><span class="sr-only">{{ site.data.syllabus.col3_header | default: 'Readings and Resources' }}</span></th>
+      </tr>
+    </thead>
     <tbody>
       {%- for day in week.items -%}
         <tr>
-          <td style="width:{{ site.data.syllabus.date_width }}; vertical-align: top;">
+          <th scope="row" style="width:{{ site.data.syllabus.date_width }}; vertical-align: top;">
             {{ day | date: '%a, %b %d' }}
-          </td>
+          </th>
 
           <td style="width:{{ site.data.syllabus.col2_width }}; vertical-align: top;">
             {%- comment -%} --- EXTRA DAYS / EVENTS LOGIC --- {%- endcomment -%}
