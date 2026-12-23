@@ -20,8 +20,27 @@ div.highlighter-rouge div.highlight {
 // Override default JTD CSS for larger/more accessibile fonts.
 // (used in schedule)
 
-.main-content .syllabus-container table.spanned-table tbody tr td {
-    font-size: 16px !important; 
+.main-content .syllabus-container table.spanned-table tr {
+    th, td {
+        font-size: 16px !important;
+    }
+}
+
+.syllabus-container table.spanned-table {
+    th {
+        text-align: left;
+    }
+
+    // The date is a row header, but should look like the other cells.
+    tbody th {
+        font-weight: inherit;
+    }
+
+    // The theme removes the left border of the first td in each row. Here that
+    // is the second column, so restore the line between it and the date.
+    tbody th + td {
+        border-left: $border $border-color;
+    }
 }
 
 .syllabus-container table {
@@ -41,13 +60,13 @@ p.note::before {
 
 // for narrow screens (12%), make date column more readable
 @media (max-width: 600px) {
-    .syllabus-container table.spanned-table tbody tr td:nth-child(1) {
+    .syllabus-container table.spanned-table tr > :nth-child(1) {
         width: 25% !important;
     }
-    .syllabus-container table.spanned-table tbody tr td:nth-child(2) {
+    .syllabus-container table.spanned-table tr > :nth-child(2) {
         width: 50% !important;
     }
-    .syllabus-container table.spanned-table tbody tr td:nth-child(3) {
+    .syllabus-container table.spanned-table tr > :nth-child(3) {
         width: 25% !important;
     }
 }

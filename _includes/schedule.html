@@ -86,12 +86,19 @@
   </h2>
   
   <table class="spanned-table" style="margin-bottom: 1.5rem; table-layout: fixed; width: 100%;">
+    <thead>
+      <tr>
+        <th scope="col" style="width:{{ site.data.syllabus.date_width }};">{{ site.data.syllabus.date_header | default: 'Date' }}</th>
+        <th scope="col" style="width:{{ site.data.syllabus.col2_width }};">{{ site.data.syllabus.col2_header | default: 'Topics and Assignments' }}</th>
+        <th scope="col" style="width:{{ site.data.syllabus.col3_width }};">{{ site.data.syllabus.col3_header | default: 'Reading' }}</th>
+      </tr>
+    </thead>
     <tbody>
       {%- for day in week.items -%}
         <tr>
-          <td style="width:{{ site.data.syllabus.date_width }}; vertical-align: top;">
+          <th scope="row" style="width:{{ site.data.syllabus.date_width }}; vertical-align: top;">
             {{ day | date: '%a, %b %d' }}
-          </td>
+          </th>
 
           <td style="width:{{ site.data.syllabus.col2_width }}; vertical-align: top;">
             {%- comment -%} --- EXTRA DAYS / EVENTS LOGIC --- {%- endcomment -%}
