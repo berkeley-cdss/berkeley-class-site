@@ -1,10 +1,7 @@
 #!/bin/sh
 
-# Install the version of Ruby specified in .ruby-version.
-if [ -f .ruby-version ]; then
-    rvm install ruby-$(cat .ruby-version)
-    rvm use $(cat .ruby-version)
-fi
+# Ruby comes from the image in devcontainer.json. Its version must match
+# .ruby-version and .tool-versions, so update the image when you change those.
 
 # Install the version of Bundler.
 if [ -f Gemfile.lock ] && grep "BUNDLED WITH" Gemfile.lock > /dev/null; then
