@@ -213,6 +213,12 @@ body.archive-banner-visible {
   padding-top: 3rem;
 }
 
+// The sidebar button is fixed too, so move it down by the same amount to keep
+// it out from under the banner.
+body.archive-banner-visible .sidebar-toggle {
+  top: calc(3rem + (#{$header-height} - 2rem) / 2);
+}
+
 @if $color-scheme == dark {
   @include dark-mode-overrides;
 }
