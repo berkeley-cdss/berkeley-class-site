@@ -55,9 +55,9 @@ date_width: "12%"
 col2_width: "55%"
 col3_width: "33%"
 
-# The header text of each column in the schedule. Screen readers announce these
-# as students move through the table, so describe what the column contains.
-# Keep them short: long words are split across lines on phones.
+# The header text of each column in the schedule. These are not visible on the
+# page, but screen readers announce them as students move through the table, so
+# describe what the column contains.
 date_header: "Date"
 col2_header: "Topics and Assignments"
-col3_header: "Reading"
+col3_header: "Readings and Resources"

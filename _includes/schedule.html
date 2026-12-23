@@ -86,11 +86,12 @@
   </h2>
   
   <table class="spanned-table" style="margin-bottom: 1.5rem; table-layout: fixed; width: 100%;">
+    {%- comment -%} Column headers are for screen readers only. custom.scss collapses this row. {%- endcomment -%}
     <thead>
       <tr>
-        <th scope="col" style="width:{{ site.data.syllabus.date_width }};">{{ site.data.syllabus.date_header | default: 'Date' }}</th>
-        <th scope="col" style="width:{{ site.data.syllabus.col2_width }};">{{ site.data.syllabus.col2_header | default: 'Topics and Assignments' }}</th>
-        <th scope="col" style="width:{{ site.data.syllabus.col3_width }};">{{ site.data.syllabus.col3_header | default: 'Reading' }}</th>
+        <th scope="col" style="width:{{ site.data.syllabus.date_width }};"><span class="sr-only">{{ site.data.syllabus.date_header | default: 'Date' }}</span></th>
+        <th scope="col" style="width:{{ site.data.syllabus.col2_width }};"><span class="sr-only">{{ site.data.syllabus.col2_header | default: 'Topics and Assignments' }}</span></th>
+        <th scope="col" style="width:{{ site.data.syllabus.col3_width }};"><span class="sr-only">{{ site.data.syllabus.col3_header | default: 'Readings and Resources' }}</span></th>
       </tr>
     </thead>
     <tbody>

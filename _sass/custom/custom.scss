@@ -31,9 +31,24 @@ div.highlighter-rouge div.highlight {
         text-align: left;
     }
 
+    // The column headers are only for screen readers. Their text is .sr-only, and
+    // this collapses the row. Don't use display: none, which would also hide the
+    // headers from screen readers.
+    thead th {
+        position: relative;
+        height: 0;
+        padding: 0;
+        border: 0;
+    }
+
     // The date is a row header, but should look like the other cells.
     tbody th {
         font-weight: inherit;
+    }
+
+    // Match the extra space the theme gives each td in the last row.
+    tbody tr:last-of-type th {
+        padding-bottom: $sp-3;
     }
 
     // The theme removes the left border of the first td in each row. Here that
