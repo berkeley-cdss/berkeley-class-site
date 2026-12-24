@@ -6,27 +6,14 @@
 
 <script>
   (() => {
-    const semesterStart = {{ site.semester_start_date | jsonify }};
     const semesterEnd = {{ site.semester_end_date | jsonify }};
-    if (!semesterStart || !semesterEnd) {
-      return;
-    }
+    // Without a time, JavaScript reads the date as UTC, which is the evening before
+    // in Berkeley. Adding one makes it the end of that day in the visitor's timezone.
+    const endDate = new Date(`${semesterEnd}T23:59:59.999`);
 
-    const parseDate = (value) => {
-      const parsed = new Date(value);
-      return Number.isNaN(parsed.getTime()) ? null : parsed;
-    };
-
-    const startDate = parseDate(semesterStart);
-    const endDate = parseDate(semesterEnd);
-    if (!startDate || !endDate) {
-      return;
-    }
-
-    endDate.setHours(23, 59, 59, 999);
-    const currentDate = new Date();
-    const isOutsideSemester = currentDate < startDate || currentDate > endDate;
-    if (!isOutsideSemester) {
+    // Only show the banner once the semester is over, not before it starts.
+    // An invalid date also stops here, since comparing with it is always false.
+    if (!(new Date() > endDate)) {
       return;
     }
 
