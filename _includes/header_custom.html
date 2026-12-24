@@ -24,6 +24,7 @@
     const lastDay = new Date('{{ site.semester_end_date }}T23:59:59.999');
     const now = new Date();
 
+    // A missing or mistyped date is never before or after anything, so it shows no banner.
     let bannerId;
     if (now < firstDay) {
       bannerId = 'pre-semester-banner';
