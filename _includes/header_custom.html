@@ -1,4 +1,11 @@
-{% assign archive_url = site.class_archive_path | absolute_url %}
+{%- comment -%}
+  Like the sidebar link, a path is relative to the domain and not to this semester's site.
+{%- endcomment -%}
+{%- assign archive_url = site.class_archive_path -%}
+{%- assign first_character = archive_url | slice: 0 -%}
+{%- if first_character == '/' -%}
+  {%- assign archive_url = archive_url | prepend: site.url -%}
+{%- endif -%}
 <!-- Site-wide banners, both hidden by default. The script below shows at most one,
      based on semester_start_date and semester_end_date in _config.yml. -->
 <div id="pre-semester-banner" class="site-banner pre-semester-banner" role="status">
@@ -30,12 +37,13 @@
     // to just after the skip link, which has to stay first on the page.
     const banner = document.getElementById(bannerId);
     document.querySelector('.skip-to-main').after(banner);
-    document.body.classList.add('site-banner-visible');
 
     // The banner is fixed, so the page has to leave room for it. Its height depends
     // on how many lines the text wraps to.
+    const root = document.documentElement;
+    root.classList.add('site-banner-visible');
     const updateBannerHeight = () => {
-      document.body.style.setProperty('--site-banner-height', `${banner.getBoundingClientRect().height}px`);
+      root.style.setProperty('--site-banner-height', `${banner.getBoundingClientRect().height}px`);
     };
     updateBannerHeight();
     new ResizeObserver(updateBannerHeight).observe(banner);

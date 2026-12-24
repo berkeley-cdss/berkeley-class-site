@@ -209,23 +209,49 @@ p.note::before {
   background-color: $berkeley-rose-medium;
 }
 
-.site-banner-link,
-.site-banner-link:visited {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: underline;
+// Includes hover and focus so the site's link colors don't apply on the banner.
+.site-banner .site-banner-link {
+  &,
+  &:visited,
+  &:hover,
+  &:focus {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+  }
 }
 
-// header_custom.html moves the banner to show here, and sets --site-banner-height.
-body.site-banner-visible {
-  padding-top: var(--site-banner-height);
+// header_custom.html adds this class to <html>, moves the banner to the start of
+// <body>, and sets --site-banner-height.
+.site-banner-visible {
+  // Keep headings out from under the banner when following a link to them.
+  scroll-padding-top: var(--site-banner-height);
 
-  > .site-banner {
+  body {
+    padding-top: var(--site-banner-height);
+  }
+
+  body > .site-banner {
     display: block;
   }
 
-  // The sidebar button is fixed too, so move it down by the same amount to keep
-  // it out from under the banner.
+  // On narrow screens, the theme's search box takes over the top of the page.
+  &.search-active body > .site-banner {
+    display: none;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  // The sidebar and its button are fixed too, so fit them below the banner.
+  .side-bar {
+    @include mq(md) {
+      top: var(--site-banner-height);
+      height: calc(100% - var(--site-banner-height));
+    }
+  }
+
   .sidebar-toggle {
     top: calc(var(--site-banner-height) + (#{$header-height} - 2rem) / 2);
   }
