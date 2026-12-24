@@ -9,10 +9,11 @@
 {%- comment -%}
   - Create a list, valid_dates, with a list of all days we want to appear on the schedule.
   - Uses Unix time to calculate days, because Jekyll is weird.
-  - Use start_date, end_date, and class_days in syllabus.yml to control this.
+  - Use semester_start_date and semester_end_date in _config.yml, and class_days in
+    syllabus.yml, to control this.
 {%- endcomment -%}
-{%- assign start_epoch = site.data.syllabus.start_date | date: '%s' -%}
-{%- assign end_epoch = site.data.syllabus.end_date | date: '%s' -%}
+{%- assign start_epoch = site.semester_start_date | date: '%s' -%}
+{%- assign end_epoch = site.semester_end_date | date: '%s' -%}
 {%- assign seconds_in_day = 60 | times: 60 | times: 24 -%}
 {%- assign start_days_epoch = start_epoch | divided_by: seconds_in_day -%}
 {%- assign end_days_epoch = end_epoch | divided_by: seconds_in_day -%}
