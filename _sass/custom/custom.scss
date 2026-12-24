@@ -255,23 +255,10 @@ p.note::before {
   .sidebar-toggle {
     top: calc(var(--site-banner-height) + (#{$header-height} - 2rem) / 2);
   }
-}
 
-// Fixed elements repeat on every printed page and would cover the text, so print
-// the banner once at the top. Browsers usually skip backgrounds, so use dark text.
-@media print {
-  .site-banner {
-    position: static;
-    color: #000;
-    background: none;
-
-    .site-banner-link {
-      color: inherit;
-    }
-  }
-
-  .site-banner-visible body {
-    padding-top: 0;
+  // The dynamic calendar's row of day names sticks to the top while scrolling.
+  .fc .fc-scrollgrid-section-header.fc-scrollgrid-section-sticky > * {
+    top: var(--site-banner-height);
   }
 }
 

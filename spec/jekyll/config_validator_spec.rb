@@ -28,11 +28,16 @@ RSpec.describe Jekyll::ConfigValidator do
       .to raise_error(ConfigValidationError, /semester_start_date is missing.*semester_end_date is missing/m)
   end
 
-  it 'requires class_archive_path' do
+  it 'allows a missing class_archive_path' do
     validator = described_class.new(base_config.except('class_archive_path'))
 
-    expect { validator.validate }
-      .to raise_error(ConfigValidationError, /class_archive_path is missing from site config/)
+    expect { validator.validate }.not_to raise_error
+  end
+
+  it 'allows a blank class_archive_path' do
+    validator = described_class.new(base_config.merge('class_archive_path' => nil))
+
+    expect { validator.validate }.not_to raise_error
   end
 
   it 'allows class_archive_path as a full URL' do

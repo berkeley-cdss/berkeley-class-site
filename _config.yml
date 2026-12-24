@@ -49,7 +49,8 @@ logo: /assets/images/berkeley_walking_bear.png
 course_department: dsus
 # This path/URL is used in two places: the "View all course offerings" link in the sidebar,
 # and the archive banner shown after semester_end_date.
-# Keep this key present. Default `/` is fine for class-listing homepages, and `/archive` is also a good option.
+# If you have no archive page, leave this blank to remove the link from both.
+# Default `/` is fine for class-listing homepages, and `/archive` is also a good option.
 # We recommend listing archived offerings as "Archive" or "Not Updated" in course listings.
 class_archive_path: /
 # Set to true to remove the button (top left on wide screens) that lets students hide the sidebar.

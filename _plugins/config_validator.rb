@@ -75,7 +75,7 @@ module Jekyll
     end
 
     def validate_keys!
-      required_keys = %i[baseurl course_department semester_start_date semester_end_date class_archive_path]
+      required_keys = %i[baseurl course_department semester_start_date semester_end_date]
       required_keys.each do |key|
         errors << "#{key} is missing from site config" unless @config.key?(key.to_s)
       end
@@ -121,8 +121,8 @@ module Jekyll
 
     def validate_archive_path(_key, value)
       path = value.to_s.strip
-      return errors << '`class_archive_path` cannot be blank' if path.empty?
-      return if path.match?(%r{^/})
+      # Blank means the course has no archive page.
+      return if path.empty? || path.start_with?('/')
 
       uri = URI.parse(path)
       return if uri.is_a?(URI::HTTP) && uri.host
