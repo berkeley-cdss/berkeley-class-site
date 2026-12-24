@@ -1,29 +1,44 @@
 {% assign archive_url = site.class_archive_path | absolute_url %}
-<div id="archive-banner" class="archive-banner" role="status">
+<!-- Site-wide banners, both hidden by default. The script below shows at most one,
+     based on semester_start_date and semester_end_date in _config.yml. -->
+<div id="pre-semester-banner" class="site-banner pre-semester-banner" role="status">
+  Until the first day of classes, information on this site is subject to change.
+</div>
+<div id="archive-banner" class="site-banner archive-banner" role="status">
   This site is archived. Please check:
-  <a id="archive-banner-link" class="archive-banner-link" href="{{ archive_url }}">{{ archive_url }}</a>
+  <a class="site-banner-link" href="{{ archive_url }}">{{ archive_url }}</a>
 </div>
 
 <script>
   (() => {
-    const semesterEnd = {{ site.semester_end_date | jsonify }};
-    // Without a time, JavaScript reads the date as UTC, which is the evening before
-    // in Berkeley. Adding one makes it the end of that day in the visitor's timezone.
-    const endDate = new Date(`${semesterEnd}T23:59:59.999`);
+    // Without a time, JavaScript reads a date as UTC, which is the evening before
+    // in Berkeley. Adding one makes it that day in the visitor's timezone.
+    const firstDay = new Date('{{ site.semester_start_date }}T00:00:00');
+    const lastDay = new Date('{{ site.semester_end_date }}T23:59:59.999');
+    const now = new Date();
 
-    // Only show the banner once the semester is over, not before it starts.
-    // An invalid date also stops here, since comparing with it is always false.
-    if (!(new Date() > endDate)) {
+    let bannerId;
+    if (now < firstDay) {
+      bannerId = 'pre-semester-banner';
+    } else if (now > lastDay) {
+      bannerId = 'archive-banner';
+    } else {
       return;
     }
 
-    const banner = document.getElementById('archive-banner');
-    if (!banner) {
-      return;
-    }
+    // The theme hides the header on narrow screens, so move the banner out of it,
+    // to just after the skip link, which has to stay first on the page.
+    const banner = document.getElementById(bannerId);
+    document.querySelector('.skip-to-main').after(banner);
+    document.body.classList.add('site-banner-visible');
 
-    banner.style.display = 'block';
-    document.body.classList.add('archive-banner-visible');
+    // The banner is fixed, so the page has to leave room for it. Its height depends
+    // on how many lines the text wraps to.
+    const updateBannerHeight = () => {
+      document.body.style.setProperty('--site-banner-height', `${banner.getBoundingClientRect().height}px`);
+    };
+    updateBannerHeight();
+    new ResizeObserver(updateBannerHeight).observe(banner);
   })();
 </script>
 

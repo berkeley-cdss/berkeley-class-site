@@ -188,7 +188,7 @@ p.note::before {
   @include btn-color($white, #009d9a);
 }
 
-.archive-banner {
+.site-banner {
   display: none;
   position: fixed;
   top: 0;
@@ -196,27 +196,39 @@ p.note::before {
   left: 0;
   z-index: 999;
   padding: 0.75rem 1rem;
-  background-color: $berkeley-rose-medium;
   color: #fff;
   font-weight: 700;
   text-align: center;
 }
 
-.archive-banner-link,
-.archive-banner-link:visited {
+.pre-semester-banner {
+  background-color: $berkeley-blue;
+}
+
+.archive-banner {
+  background-color: $berkeley-rose-medium;
+}
+
+.site-banner-link,
+.site-banner-link:visited {
   color: #fff;
   font-weight: 700;
   text-decoration: underline;
 }
 
-body.archive-banner-visible {
-  padding-top: 3rem;
-}
+// header_custom.html moves the banner to show here, and sets --site-banner-height.
+body.site-banner-visible {
+  padding-top: var(--site-banner-height);
 
-// The sidebar button is fixed too, so move it down by the same amount to keep
-// it out from under the banner.
-body.archive-banner-visible .sidebar-toggle {
-  top: calc(3rem + (#{$header-height} - 2rem) / 2);
+  > .site-banner {
+    display: block;
+  }
+
+  // The sidebar button is fixed too, so move it down by the same amount to keep
+  // it out from under the banner.
+  .sidebar-toggle {
+    top: calc(var(--site-banner-height) + (#{$header-height} - 2rem) / 2);
+  }
 }
 
 @if $color-scheme == dark {
