@@ -1,6 +1,6 @@
 <!-- This file adds links at the bottom of the sidebar on the left. -->
 
-{% if site.class_archive_path %}
+{% if site.class_archive_path and site.class_archive_path != '' %}
 <section class="py-2" aria-label="Footer: site archive">
   <a href="{{ site.class_archive_path }}"
     target="_blank" rel="noopener nofollow">View all course offerings

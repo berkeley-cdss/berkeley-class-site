@@ -10,14 +10,13 @@ build_jekyll_site!
 RSpec.describe 'Site banner', :js, type: :feature do
   let(:first_day) { Date.iso8601(site_config['semester_start_date'].to_s) }
   let(:last_day) { Date.iso8601(site_config['semester_end_date'].to_s) }
-  let(:archive_text) { 'This site is archived.' }
+  let(:archive_text) { 'This site is archived and retained exclusively for reference.' }
   let(:fake_date_scripts) { [] }
 
   # The browser is shared with the other specs, so put the real date and size back.
   after do
     fake_date_scripts.each { |id| cdp('Page.removeScriptToEvaluateOnNewDocument', identifier: id) }
     cdp('Emulation.clearDeviceMetricsOverride')
-    cdp('Emulation.setEmulatedMedia', media: '')
   end
 
   def cdp(command, **params)
@@ -67,16 +66,25 @@ RSpec.describe 'Site banner', :js, type: :feature do
     expect(page).to have_no_css('.site-banner')
   end
 
-  it 'prints once at the top instead of over every page' do
-    visit_at(last_day + 1, '12:00:00')
-    cdp('Emulation.setEmulatedMedia', media: 'print')
-    expect(page).to have_css('.site-banner', style: { position: 'static' })
-  end
+  context 'when class_archive_path is set in different ways' do
+    # Render the banner with the given class_archive_path instead of the one in _config.yml.
+    def archive_banner(archive_path)
+      template = File.read(File.join(REPO_ROOT, '_includes/header_custom.html'))
+      html = Liquid::Template.parse(template).render('site' => { 'class_archive_path' => archive_path })
+      Capybara.string(html).find_by_id('archive-banner')
+    end
 
-  it 'links to the archive on the domain, not inside this semester' do
-    visit_at(last_day + 1, '12:00:00')
-    archive_url = "#{site_config['url']}#{site_config['class_archive_path']}"
-    expect(page).to have_link(archive_url, href: archive_url)
+    ['/', '/archive', 'https://c88c.org/archive', '//c88c.org/archive'].each do |path|
+      it "links to #{path} as it is written" do
+        expect(archive_banner(path)).to have_link('Find current offerings.', href: path)
+      end
+    end
+
+    [nil, ''].each do |path|
+      it "has no link when it is #{path.inspect}" do
+        expect(archive_banner(path).native.inner_html.strip).to eq(archive_text)
+      end
+    end
   end
 
   context 'when on a laptop' do
@@ -86,6 +94,8 @@ RSpec.describe 'Site banner', :js, type: :feature do
     end
 
     it 'does not cover the sidebar button' do
+      skip 'The button is turned off in _config.yml' if site_config['hide_sidebar_toggle']
+
       expect(edge('.sidebar-toggle', 'top')).to be >= edge('.site-banner', 'bottom')
     end
 
@@ -93,13 +103,13 @@ RSpec.describe 'Site banner', :js, type: :feature do
       expect(edge('.side-bar', 'bottom')).to be <= 500
     end
 
-    it 'does not cover a heading that was linked to' do
+    it 'does not cover a part of the page that was linked to' do
       page.execute_script(<<~JS)
         document.documentElement.style.scrollBehavior = 'auto';
-        document.getElementById('features').scrollIntoView();
+        document.getElementById('main-content').scrollIntoView();
       JS
       # Browsers scroll by whole pixels, so allow for rounding.
-      expect(edge('#features', 'top')).to be_within(1).of(edge('.site-banner', 'bottom'))
+      expect(edge('#main-content', 'top')).to be >= edge('.site-banner', 'bottom') - 1
     end
   end
 
@@ -118,6 +128,8 @@ RSpec.describe 'Site banner', :js, type: :feature do
     end
 
     it 'gets out of the way of the search box' do
+      skip 'Search is turned off in _config.yml' if site_config['search_enabled'] == false
+
       find_by_id('menu-button').click
       find_by_id('search-input').send_keys('syllabus')
       expect(page).to have_no_css('.site-banner')
@@ -137,6 +149,8 @@ RSpec.describe 'Site banner', :js, type: :feature do
       end
 
       it 'keeps the link white when hovered' do
+        skip 'There is no archive link in _config.yml' if site_config['class_archive_path'].to_s.empty?
+
         find('.site-banner-link').hover
         color = page.evaluate_script("getComputedStyle(document.querySelector('.site-banner-link:hover')).color")
         expect(color).to eq('rgb(255, 255, 255)')

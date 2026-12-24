@@ -1,15 +1,9 @@
-{%- comment -%}
-  Like the sidebar link, a path is relative to the domain and not to this semester's site.
-{%- endcomment -%}
-{%- assign archive_url = site.class_archive_path -%}
-{%- assign first_character = archive_url | slice: 0 -%}
-{%- if first_character == '/' -%}
-  {%- assign archive_url = archive_url | prepend: site.url -%}
-{%- endif -%}
 <!-- Hidden by default. The script below shows it after semester_end_date in _config.yml. -->
 <div id="archive-banner" class="site-banner archive-banner" role="status">
-  This site is archived. Please check:
-  <a class="site-banner-link" href="{{ archive_url }}">{{ archive_url }}</a>
+  This site is archived and retained exclusively for reference.
+  {%- if site.class_archive_path and site.class_archive_path != '' %}
+  <a class="site-banner-link" href="{{ site.class_archive_path }}">Find current offerings.</a>
+  {%- endif %}
 </div>
 
 <script>
