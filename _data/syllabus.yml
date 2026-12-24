@@ -2,25 +2,23 @@
 # Config you will need to change once per semester    #
 #######################################################
 
-# Set start_date to the Monday of the first week of instruction.
-# Set end_date to the Friday of exams week.
-start_date: 2026-01-19
-end_date: 2026-02-21
+# The first and last days of the schedule are semester_start_date and
+# semester_end_date in _config.yml.
 
 # Any other days you want to appear on the calendar (e.g. for one-time events
 # like exams or bonus lectures) can be listed here. These appear in the second column.
 extra_days_col2:
-  - date: 2026-02-11
+  - date: 2027-02-10
     title: "Midterm Exam, 7-9pm"
     label: exam
-  - date: 2026-02-16 # Academic and Administrative Holiday
+  - date: 2027-02-15 # Academic and Administrative Holiday
     title: "Academic and Administrative Holiday"
     label: none
 
 # The dates used in extra_links_col3 below must already be included on the calendar 
 # Use this to provide extra links in the third (reading) column
 extra_links_col3:
-  - date: 2026-01-23
+  - date: 2027-01-22
     title: Solutions
     link: https://datahub.berkeley.edu/hub/login?next=%2Fhub%2F
 
