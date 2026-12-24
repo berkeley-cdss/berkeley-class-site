@@ -188,7 +188,7 @@ p.note::before {
   @include btn-color($white, #009d9a);
 }
 
-.archive-banner {
+.site-banner {
   display: none;
   position: fixed;
   top: 0;
@@ -196,27 +196,61 @@ p.note::before {
   left: 0;
   z-index: 999;
   padding: 0.75rem 1rem;
-  background-color: $berkeley-rose-medium;
   color: #fff;
   font-weight: 700;
   text-align: center;
 }
 
-.archive-banner-link,
-.archive-banner-link:visited {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: underline;
+.archive-banner {
+  background-color: $berkeley-rose-medium;
 }
 
-body.archive-banner-visible {
-  padding-top: 3rem;
+// Includes hover and focus so the site's link colors don't apply on the banner.
+.site-banner .site-banner-link {
+  &,
+  &:visited,
+  &:hover,
+  &:focus {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+  }
 }
 
-// The sidebar button is fixed too, so move it down by the same amount to keep
-// it out from under the banner.
-body.archive-banner-visible .sidebar-toggle {
-  top: calc(3rem + (#{$header-height} - 2rem) / 2);
+// header_custom.html adds this class to <html>, moves the banner to the start of
+// <body>, and sets --site-banner-height.
+.site-banner-visible {
+  // Keep headings out from under the banner when following a link to them.
+  scroll-padding-top: var(--site-banner-height);
+
+  body {
+    padding-top: var(--site-banner-height);
+  }
+
+  body > .site-banner {
+    display: block;
+  }
+
+  // On narrow screens, the theme's search box takes over the top of the page.
+  &.search-active body > .site-banner {
+    display: none;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  // The sidebar and its button are fixed too, so fit them below the banner.
+  .side-bar {
+    @include mq(md) {
+      top: var(--site-banner-height);
+      height: calc(100% - var(--site-banner-height));
+    }
+  }
+
+  .sidebar-toggle {
+    top: calc(var(--site-banner-height) + (#{$header-height} - 2rem) / 2);
+  }
 }
 
 @if $color-scheme == dark {

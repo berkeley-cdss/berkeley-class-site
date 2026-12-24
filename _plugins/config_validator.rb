@@ -132,7 +132,10 @@ module Jekyll
       errors << "`class_archive_path` must be an absolute path starting with `/` or a full URL, not '#{value}'"
     end
 
+    # Date.iso8601 also accepts forms like 20270514, which the banner script can't read.
     def parse_iso8601_date(value)
+      return unless value.to_s.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+
       Date.iso8601(value.to_s)
     rescue Date::Error
       nil

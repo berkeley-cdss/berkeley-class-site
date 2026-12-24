@@ -36,8 +36,10 @@ gradescope_course_id: 123456 # you can find this in the Gradescope URL after /co
 bcourses_course_id: 123456 # Same as above, but for bCourses. Leave blank if not in use...
 ed_course_id: 123456 # Again, same as above.
 semester: spYY | suYY | faYY # set for the current semester
-semester_start_date: '2025-01-21' # Required; must be on or before semester_end_date (YYYY-MM-DD)
-semester_end_date: '2025-05-09' # Required; the archive banner shows after this day (YYYY-MM-DD)
+# TODO(setup): Set these to the first and last days of your semester (YYYY-MM-DD). Both are required.
+# The archive banner shows on every page after semester_end_date.
+semester_start_date: '2027-01-19'
+semester_end_date: '2027-05-14'
 # TODO(setup): Set this to the file path of your course logo image, or leave it blank to display your course name.
 # To edit the size and positioning of the logo/course name, see _sass/custom/course_overrides.scss
 logo: /assets/images/berkeley_walking_bear.png

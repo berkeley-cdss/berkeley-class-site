@@ -54,6 +54,13 @@ RSpec.describe Jekyll::ConfigValidator do
       .to raise_error(ConfigValidationError, /`semester_start_date` must be a valid ISO-8601 date string/)
   end
 
+  it 'rejects ISO-8601 dates that are not YYYY-MM-DD' do
+    validator = described_class.new(base_config.merge('semester_end_date' => '20260509'))
+
+    expect { validator.validate }
+      .to raise_error(ConfigValidationError, /`semester_end_date` must be a valid ISO-8601 date string/)
+  end
+
   it 'requires the start date to be on or before the end date' do
     validator = described_class.new(base_config.merge('semester_start_date' => '2026-06-01'))
 
