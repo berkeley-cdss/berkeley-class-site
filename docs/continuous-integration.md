@@ -16,7 +16,7 @@ We use [GitHub Actions](https://docs.github.com/en/actions) to create and execut
     - We use [pylint](https://pylint.readthedocs.io/en/stable/) and [black](https://black.readthedocs.io/en/stable/) for Python linting
     - We use [Rubocop](https://rubocop.org/) for Ruby linting
     - We use [markdownlint](https://github.com/DavidAnson/markdownlint) for Markdown linting
-- `rspec.yml` runs [web accessibility tests]({% link docs/a11y.md %}).
+- `rspec.yml` runs [web accessibility tests]({% link docs/a11y.md %}), and tests the `_config.yml` validation and the site-wide banner.
 
 {: .note }
 Run `bundle exec rubocop` to run Rubocop locally before you push. To autocorrect certain errors, run `bundle exec rubocop --autocorrect`.

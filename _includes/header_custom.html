@@ -1,3 +1,39 @@
+<!-- Hidden by default. The script below shows it after semester_end_date in _config.yml. -->
+<div id="archive-banner" class="site-banner archive-banner" role="status">
+  This site is archived and retained exclusively for reference.
+  {%- if site.class_archive_path and site.class_archive_path != '' %}
+  <a class="site-banner-link" href="{{ site.class_archive_path }}">Find current offerings.</a>
+  {%- endif %}
+</div>
+
+<script>
+  (() => {
+    // Without a time, JavaScript reads a date as UTC, which is the evening before
+    // in Berkeley. Adding one makes it that day in the visitor's timezone.
+    const lastDay = new Date('{{ site.semester_end_date }}T23:59:59.999');
+    // Written as "not after" so that a missing or mistyped date, which is never
+    // before or after anything, doesn't mark a current site as archived.
+    if (!(new Date() > lastDay)) {
+      return;
+    }
+
+    // The theme hides the header on narrow screens, so move the banner out of it,
+    // to just after the skip link, which has to stay first on the page.
+    const banner = document.getElementById('archive-banner');
+    document.querySelector('.skip-to-main').after(banner);
+
+    // The banner is fixed, so the page has to leave room for it. Its height depends
+    // on how many lines the text wraps to.
+    const root = document.documentElement;
+    root.classList.add('site-banner-visible');
+    const updateBannerHeight = () => {
+      root.style.setProperty('--site-banner-height', `${banner.getBoundingClientRect().height}px`);
+    };
+    updateBannerHeight();
+    new ResizeObserver(updateBannerHeight).observe(banner);
+  })();
+</script>
+
 {%- unless site.hide_sidebar_toggle == true -%}
 <!-- Button that hides or shows the left sidebar on wide screens.
      Set hide_sidebar_toggle: true in _config.yml to remove it. -->
