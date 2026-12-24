@@ -37,8 +37,8 @@ bcourses_course_id: 123456 # Same as above, but for bCourses. Leave blank if not
 ed_course_id: 123456 # Again, same as above.
 semester: spYY | suYY | faYY # set for the current semester
 # TODO(setup): Set these to the first day of instruction and the last day of exams week (YYYY-MM-DD).
-# Both are required. The schedule covers the days between them, and the archive banner shows on
-# every page after semester_end_date.
+# Both are required. The schedule covers the days between them. Before semester_start_date, every
+# page shows a "subject to change" banner. After semester_end_date, every page shows the archive banner.
 semester_start_date: '2027-01-19'
 semester_end_date: '2027-05-14'
 # TODO(setup): Set this to the file path of your course logo image, or leave it blank to display your course name.

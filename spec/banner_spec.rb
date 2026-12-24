@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Check when the site-wide banner shows, and that it fits with the rest of the page.
+# Check which site-wide banner shows before, during, and after the semester, and that it fits with the rest of the page.
 # See _includes/header_custom.html
 
 require 'spec_helper'
@@ -11,6 +11,7 @@ RSpec.describe 'Site banner', :js, type: :feature do
   let(:first_day) { Date.iso8601(site_config['semester_start_date'].to_s) }
   let(:last_day) { Date.iso8601(site_config['semester_end_date'].to_s) }
   let(:archive_text) { 'This site is archived and retained exclusively for reference.' }
+  let(:pre_semester_text) { 'Until the first day of classes, information on this site is subject to change.' }
   let(:fake_date_scripts) { [] }
 
   # The browser is shared with the other specs, so put the real date and size back.
@@ -51,9 +52,14 @@ RSpec.describe 'Site banner', :js, type: :feature do
     expect(page).to have_no_css('.site-banner')
   end
 
-  it 'shows no archive banner before the semester' do
-    visit_at(first_day - 1, '12:00:00')
-    expect(page).to have_no_css('.archive-banner')
+  it 'says information may change until the first day of classes' do
+    visit_at(first_day - 1, '23:59:00')
+    expect(page).to have_css('.site-banner', count: 1, text: pre_semester_text)
+  end
+
+  it 'shows no banner from the first day' do
+    visit_at(first_day, '00:01:00')
+    expect(page).to have_no_css('.site-banner')
   end
 
   it 'says the site is archived after the last day' do
@@ -137,6 +143,13 @@ RSpec.describe 'Site banner', :js, type: :feature do
   end
 
   %w[light dark].each do |theme|
+    it "is accessible before the semester in #{theme} mode" do
+      visit_at(first_day - 1, '12:00:00')
+      page.execute_script("jtd.setTheme('#{theme}')")
+      expect(page).to be_axe_clean
+        .according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa, :wcag22aa, :'best-practice', :section508)
+    end
+
     context "when in #{theme} mode" do
       before do
         visit_at(last_day + 1, '12:00:00')

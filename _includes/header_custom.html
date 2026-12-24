@@ -1,4 +1,8 @@
-<!-- Hidden by default. The script below shows it after semester_end_date in _config.yml. -->
+<!-- Site-wide banners, both hidden by default. The script below shows at most one,
+     based on semester_start_date and semester_end_date in _config.yml. -->
+<div id="pre-semester-banner" class="site-banner pre-semester-banner" role="status">
+  Until the first day of classes, information on this site is subject to change.
+</div>
 <div id="archive-banner" class="site-banner archive-banner" role="status">
   This site is archived and retained exclusively for reference.
   {%- if site.class_archive_path and site.class_archive_path != '' %}
@@ -10,16 +14,23 @@
   (() => {
     // Without a time, JavaScript reads a date as UTC, which is the evening before
     // in Berkeley. Adding one makes it that day in the visitor's timezone.
+    const firstDay = new Date('{{ site.semester_start_date }}T00:00:00');
     const lastDay = new Date('{{ site.semester_end_date }}T23:59:59.999');
-    // Written as "not after" so that a missing or mistyped date, which is never
-    // before or after anything, doesn't mark a current site as archived.
-    if (!(new Date() > lastDay)) {
+    const now = new Date();
+
+    // A missing or mistyped date is never before or after anything, so it shows no banner.
+    let bannerId;
+    if (now < firstDay) {
+      bannerId = 'pre-semester-banner';
+    } else if (now > lastDay) {
+      bannerId = 'archive-banner';
+    } else {
       return;
     }
 
     // The theme hides the header on narrow screens, so move the banner out of it,
     // to just after the skip link, which has to stay first on the page.
-    const banner = document.getElementById('archive-banner');
+    const banner = document.getElementById(bannerId);
     document.querySelector('.skip-to-main').after(banner);
 
     // The banner is fixed, so the page has to leave room for it. Its height depends
