@@ -253,6 +253,24 @@ p.note::before {
   }
 }
 
+// Fixed elements repeat on every printed page and would cover the text, so print
+// the banner once at the top. Browsers usually skip backgrounds, so use dark text.
+@media print {
+  .site-banner {
+    position: static;
+    color: #000;
+    background: none;
+
+    .site-banner-link {
+      color: inherit;
+    }
+  }
+
+  .site-banner-visible body {
+    padding-top: 0;
+  }
+}
+
 @if $color-scheme == dark {
   @include dark-mode-overrides;
 }

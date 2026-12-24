@@ -17,6 +17,7 @@ RSpec.describe 'Site banner', :js, type: :feature do
   after do
     fake_date_scripts.each { |id| cdp('Page.removeScriptToEvaluateOnNewDocument', identifier: id) }
     cdp('Emulation.clearDeviceMetricsOverride')
+    cdp('Emulation.setEmulatedMedia', media: '')
   end
 
   def cdp(command, **params)
@@ -24,11 +25,13 @@ RSpec.describe 'Site banner', :js, type: :feature do
   end
 
   # Make the browser think it is the given local time, then open the home page.
-  def visit_at(date, time)
+  # Set config_date to replace the dates the page reads from _config.yml.
+  def visit_at(date, time, config_date: nil)
+    args = config_date ? "'#{config_date}'" : '...args'
     script = <<~JS
       window.Date = class extends Date {
         constructor(...args) {
-          if (args.length) { super(...args); } else { super('#{date}T#{time}'); }
+          if (args.length) { super(#{args}); } else { super('#{date}T#{time}'); }
         }
       };
     JS
@@ -57,6 +60,17 @@ RSpec.describe 'Site banner', :js, type: :feature do
   it 'says the site is archived after the last day' do
     visit_at(last_day + 1, '00:01:00')
     expect(page).to have_css('.site-banner', count: 1, text: archive_text)
+  end
+
+  it 'shows no banner when the configured date is invalid' do
+    visit_at(last_day + 1, '12:00:00', config_date: 'T23:59:59.999')
+    expect(page).to have_no_css('.site-banner')
+  end
+
+  it 'prints once at the top instead of over every page' do
+    visit_at(last_day + 1, '12:00:00')
+    cdp('Emulation.setEmulatedMedia', media: 'print')
+    expect(page).to have_css('.site-banner', style: { position: 'static' })
   end
 
   it 'links to the archive on the domain, not inside this semester' do

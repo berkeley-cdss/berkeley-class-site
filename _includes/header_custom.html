@@ -17,7 +17,9 @@
     // Without a time, JavaScript reads a date as UTC, which is the evening before
     // in Berkeley. Adding one makes it that day in the visitor's timezone.
     const lastDay = new Date('{{ site.semester_end_date }}T23:59:59.999');
-    if (new Date() <= lastDay) {
+    // Written as "not after" so that a missing or mistyped date, which is never
+    // before or after anything, doesn't mark a current site as archived.
+    if (!(new Date() > lastDay)) {
       return;
     }
 
